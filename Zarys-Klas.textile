@@ -1,0 +1,50 @@
+*********************************general:********************************
+Server
+{
+List<TcpListeners> servers
+
+ForwardTo()
+readTheMessageBerger()
+
+connect()
+disconnect()
+}
+
+MasterServer:Server
+{
+Send()
+CodeTheMessageBerger()
+FindThePath()
+}
+
+*********************************more detail:********************************
+
+Server
+{
+List<TcpListeners> servers
+
+ForwardTo(message,location//ip)
+recieve()
+{
+	if(not to this one)
+	{
+		ForwardTo(...)
+	}
+	readTheMessageBerger();
+}
+readTheMessageBerger()
+connect()
+disconnect()
+}
+
+
+MainServer:Server
+{
+Send(message,location)
+{
+	message = CodeTheMessageBerger(message);
+	ForwardTo(message,FindThePath(location));
+}
+CodeTheMessageBerger(message)
+FindThePath()
+}
